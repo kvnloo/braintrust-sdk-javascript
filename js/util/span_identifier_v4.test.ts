@@ -137,6 +137,26 @@ describe("SpanComponentsV4", () => {
       expect(deserialized.data.span_id).toBe("abc123");
       expect(deserialized.data.root_span_id).toBe("def456");
     });
+
+    test.each([
+      "1z2z3z4z5z6z7z8z",
+      "0g".repeat(8),
+      "-f".repeat(8),
+      " a".repeat(8),
+    ])("should preserve correct-length non-hex IDs %j", (nonHex) => {
+      const components = new SpanComponentsV4({
+        object_type: SpanObjectTypeV3.EXPERIMENT,
+        object_id: "test-id",
+        row_id: "row-id",
+        span_id: nonHex,
+        root_span_id: nonHex.repeat(2),
+      });
+
+      const deserialized = SpanComponentsV4.fromStr(components.toStr());
+
+      expect(deserialized.data.span_id).toBe(nonHex);
+      expect(deserialized.data.root_span_id).toBe(nonHex.repeat(2));
+    });
   });
 
   describe("Backwards compatibility", () => {

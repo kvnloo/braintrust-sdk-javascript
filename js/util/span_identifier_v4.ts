@@ -32,7 +32,7 @@ function tryMakeHexTraceId(
   s: string,
 ): { bytes: Uint8Array; isHex: true } | { bytes: undefined; isHex: false } {
   try {
-    if (typeof s === "string" && s.length === 32) {
+    if (typeof s === "string" && /^[0-9a-fA-F]{32}$/.test(s)) {
       // 32 hex chars = 16 bytes
       const bytes = new Uint8Array(16);
       for (let i = 0; i < 16; i++) {
@@ -56,7 +56,7 @@ function tryMakeHexSpanId(
   s: string,
 ): { bytes: Uint8Array; isHex: true } | { bytes: undefined; isHex: false } {
   try {
-    if (typeof s === "string" && s.length === 16) {
+    if (typeof s === "string" && /^[0-9a-fA-F]{16}$/.test(s)) {
       // 16 hex chars = 8 bytes
       const bytes = new Uint8Array(8);
       for (let i = 0; i < 8; i++) {
